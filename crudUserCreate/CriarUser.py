@@ -5,14 +5,14 @@ def criarUser(cur,conn):
     
     
     nome = input("insira seu nome\n")
-    idade = input("insira sua idade\n")
-    idadeNum = float(idade)
+    senha = input("insira sua senha\n")
     
     
-    dados = (nome,idadeNum)
+    
+    dados = (nome,senha)
     
    
-    scriptSqlCriar = "insert into teste (Nome, idade) values(%s,%s)"
+    scriptSqlCriar = "insert into Users (username, psw) values(%s,%s)"
     cur.execute(scriptSqlCriar,dados);
     conn.commit()
     Clear()

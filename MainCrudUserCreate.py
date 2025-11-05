@@ -21,7 +21,7 @@ cur = conn.cursor()
 Clear()
 CriarTabela(cur,conn)
 while(True):
-    escolha = input("[1] - Adicionar usuário \n[2] - Ver usuários craidos \n[3] - Remover usuário\n[4] - Sair\n\n:")
+    escolha = input("[1] - Adicionar usuário \n[2] - Visualizar usuários \n[3] - Remover usuário\n[4] - Sair\n\n:")
     match escolha:
       case "1":
         Clear()

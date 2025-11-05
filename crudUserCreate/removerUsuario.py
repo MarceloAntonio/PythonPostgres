@@ -2,7 +2,7 @@ from tabulate import tabulate
 from .clear import Clear
 
 def RemoverUsaurio(cur,conn):
-    scriptSqlVisualizar = "SELECT ID,Nome, idade FROM teste"
+    scriptSqlVisualizar = "SELECT ID, username FROM Users"
     cur.execute(scriptSqlVisualizar)
     rows = cur.fetchall()
     colnames = [desc[0] for desc in cur.description]
@@ -11,18 +11,18 @@ def RemoverUsaurio(cur,conn):
     
     
     userDeletado = input("Qual usuário deseja deletar (Digite o ID do usuário)\n")
-    scriptSqlVerUserID = f"SELECT Nome From teste where ID = {userDeletado}"
+    scriptSqlVerUserID = f"SELECT username From Users where ID = {userDeletado}"
     cur.execute(scriptSqlVerUserID)
     resultado = cur.fetchone()
     if not resultado:
         Clear()
-        print(f"\n\nO user com ID {userDeletado} não foi encontrado\n\n")
+        print(f"\n\nO username com ID {userDeletado} não foi encontrado\n\n")
         return
         
         
     (nomeUser,) = resultado  # ← desempacota direto da tupla
     
-    scriptSqlDeletar = f"delete From teste where ID = '{userDeletado}'"
+    scriptSqlDeletar = f"delete From Users where ID = '{userDeletado}'"
     cur.execute(scriptSqlDeletar)
     conn.commit()
     Clear()

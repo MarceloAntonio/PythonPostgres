@@ -1,6 +1,6 @@
 def CriarTabela(cur,conn):
     sqlScriptChecar = """
-    create table if not exists teste(ID SERIAL primary key, Nome Varchar(100),idade INTEGER)
+    create table if not exists Users(ID SERIAL primary key, username Varchar(100), psw Varchar(100))
     """
     cur.execute(sqlScriptChecar)
     conn.commit()
